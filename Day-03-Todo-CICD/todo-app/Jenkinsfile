@@ -6,6 +6,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
+                git branch: 'main',
                 git 'https://github.com/Pprachi1611/Jenkins-Learning.git'
             }
         }
