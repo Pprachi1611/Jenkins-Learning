@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      -mysql
+
+    environment:
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: root123
+      DB_NAME: todo_db
+      PORT: 3000
+
+  mysql:
+    image: mysql:8.0
+    environment:
+       MYSQL_ROOT_PASSWORD: root123
+       MYSQL_DATABASE: todo_db
+
+    volumes:
+       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+       - mysql_data:/var/lib/mysql
+volumes:  
+  mysql_data:
+       

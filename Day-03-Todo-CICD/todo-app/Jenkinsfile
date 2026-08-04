@@ -1,0 +1,41 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/Pprachi1611/Jenkins-Learning.git'
+            }
+        }
+
+
+        stage('Build Docker Image') {
+            steps {
+                dir('Day-03-Todo-CICD/todo-app') {
+                    sh 'docker build -t todo-app:1.0 .'
+                }
+            }
+        }
+
+
+        stage('Run Docker Compose') {
+            steps {
+                dir('Day-03-Todo-CICD/todo-app') {
+                    sh 'docker compose down || true'
+                    sh 'docker compose up -d'
+                }
+            }
+        }
+
+
+        stage('Cleanup') {
+            steps {
+                dir('Day-03-Todo-CICD/todo-app') {
+                    sh 'docker compose down'
+                }
+            }
+        }
+    }
+}
